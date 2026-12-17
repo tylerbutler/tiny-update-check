@@ -36,16 +36,16 @@ jobs:
             printf 'MISE_IGNORED_CONFIG_PATHS=%s\n' "$GITHUB_WORKSPACE"
           } >> "$GITHUB_ENV"
       - name: Provision isolated Python TOML parser
-        uses: tylerbutler/actions/mise-setup@b4980d28d8c7ad0044fc2d3fdff208cb5aa2a112 # ratchet:tylerbutler/actions/mise-setup@main
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # ratchet:jdx/mise-action@v5
         env:
           MISE_CONFIG_FILE: ${{ runner.temp }}/.tool-versions
           MISE_GLOBAL_CONFIG_FILE: ${{ runner.temp }}/.tool-versions
           MISE_CEILING_PATHS: ${{ runner.temp }}
           MISE_IGNORED_CONFIG_PATHS: ${{ github.workspace }}
         with:
-          working-directory: ${{ runner.temp }}
+          working_directory: ${{ runner.temp }}
           experimental: false
-          tools: python 3.11.13
+          tool_versions: python 3.11.13
       - name: Validate trusted Changie pin before setup
         id: trusted-version
         shell: bash
@@ -70,7 +70,7 @@ jobs:
           printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
           printf 'action-version=%s\n' "$action_version" >> "$GITHUB_OUTPUT"
       - name: Set up trusted tools
-        uses: tylerbutler/actions/mise-setup@b4980d28d8c7ad0044fc2d3fdff208cb5aa2a112 # ratchet:tylerbutler/actions/mise-setup@main
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # ratchet:jdx/mise-action@v5
       - name: Verify installed Changie pin
         shell: bash
         env:

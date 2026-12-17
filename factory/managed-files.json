@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "acme_version": "0.6.0",
+  "acme_version": "0.7.0",
   "entries": [
     {
       "module": "ruleset",
@@ -10,12 +10,12 @@
     {
       "module": "release_intent",
       "path": ".github/workflows/changelog-check.yml",
-      "sha256": "0f87ed0d80b0d97a11b900bb621eabe949c4bd5860fc0c6f4fabc334f73cab8c"
+      "sha256": "906b4163caac563239b0dbb333beab9d91036b38c9670173faf27b6a40ec96a2"
     },
     {
       "module": "release_intent",
       "path": ".github/workflows/release-intent.yml",
-      "sha256": "ef769b2ac4803cf38b56ae56879af135536b955e1b8abe412fc817044f27992a"
+      "sha256": "919d76f620c90f5c9f01c45436b039df93b3c87124cbc0c57f4680cf2eed9d6f"
     }
   ]
 }
