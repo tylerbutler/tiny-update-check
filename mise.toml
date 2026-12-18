@@ -1,4 +1,4 @@
 [tools]
-changie = "latest"
+changie = "1.27.0"
 just = "latest"
 "github:obi1kenobi/cargo-semver-checks" = "0.50.0"
