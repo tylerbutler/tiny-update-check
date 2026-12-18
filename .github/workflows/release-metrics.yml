@@ -1,0 +1,73 @@
+name: Release metrics
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: release-metrics-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  metrics:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'release/next'
+    runs-on: ubuntu-latest
+    steps:
+      # Acme creates the PR without the label that auto-tag.yml requires.
+      - name: Label the release PR
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'release') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels" -f 'labels[]=release'
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      # The App's metrics commit triggers another synchronize event.
+      - name: Check for changes outside metrics
+        id: changes
+        run: |
+          if git diff --quiet HEAD^ HEAD -- . ':(exclude)metrics/**'; then
+            echo "metrics_only=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: tylerbutler/actions/setup-rust@74c553a56a41cc46a32fccd83c9a0e385c396a00 # ratchet:tylerbutler/actions/setup-rust@main
+        if: steps.changes.outputs.metrics_only != 'true'
+        with:
+          tools: "just,cargo-bloat"
+
+      - name: Record release binary sizes and bloat
+        if: steps.changes.outputs.metrics_only != 'true'
+        run: |
+          just record-size
+          just bloat
+          git add -- metrics/
+
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # ratchet:actions/create-github-app-token@v3
+        id: app-token
+        if: steps.changes.outputs.metrics_only != 'true'
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Commit metrics to the release PR
+        if: steps.changes.outputs.metrics_only != 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          if ! git diff --cached --quiet -- metrics/; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: record binary sizes and bloat" -- metrics/
+            gh auth setup-git
+            git push origin HEAD:refs/heads/release/next
+          fi

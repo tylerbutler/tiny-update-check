@@ -67,4 +67,3 @@ jobs:
         with:
           header: semver-check
           delete: true
-

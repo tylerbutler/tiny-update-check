@@ -35,6 +35,11 @@ jobs:
             printf 'MISE_GLOBAL_CONFIG_FILE=%s\n' "$RUNNER_TEMP/acme-trusted-mise.toml"
             printf 'MISE_IGNORED_CONFIG_PATHS=%s\n' "$GITHUB_WORKSPACE"
           } >> "$GITHUB_ENV"
+      - name: Write isolated Python config
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s\n' 'python 3.11.13' > "$RUNNER_TEMP/.tool-versions"
       - name: Provision isolated Python TOML parser
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # ratchet:jdx/mise-action@v5
         env:
@@ -45,7 +50,6 @@ jobs:
         with:
           working_directory: ${{ runner.temp }}
           experimental: false
-          tool_versions: python 3.11.13
       - name: Validate trusted Changie pin before setup
         id: trusted-version
         shell: bash
