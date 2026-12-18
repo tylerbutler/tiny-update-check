@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "acme_version": "0.8.0",
+  "entries": [
+    {
+      "module": "ruleset",
+      "path": ".github/rulesets/main.json",
+      "sha256": "88cbda92534f2d0dec7c8933cacacbfdfcf844ac417266fbd709d2cb55869fa3"
+    },
+    {
+      "module": "release_intent",
+      "path": ".github/workflows/changelog-check.yml",
+      "sha256": "f437702bbf71568a0f9a7e3c3844044387e2dde98bbf2ee07cf7eeaafe08fd65"
+    },
+    {
+      "module": "release_intent",
+      "path": ".github/workflows/release-intent.yml",
+      "sha256": "c74693a52f75cf246b864d30880c932eb667ffad9608b69ba37655e5e6a8b7e5"
+    }
+  ]
+}
