@@ -1,4 +1,5 @@
 [tools]
+# Managed by Acme. The changie release-intent integration requires this version.
 changie = "1.27.0"
 just = "latest"
 "github:obi1kenobi/cargo-semver-checks" = "0.50.0"

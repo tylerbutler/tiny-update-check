@@ -1,0 +1,76 @@
+[acme]
+schema_version = 1
+repository = "tylerbutler/tiny-update-check"
+profile = "library"
+languages = ["rust"]
+autonomy = "L3"
+solo = true
+
+[acme.toolchain.acme]
+bootstrap = false
+version = "0.13.0"
+
+[acme.modules.ci]
+enabled = true
+management = "existing"
+required_checks = [
+  { context = "Changelog", integration_id = 15368 },
+  { context = "Clippy", integration_id = 15368 },
+  { context = "Code Coverage", integration_id = 15368 },
+  { context = "Documentation", integration_id = 15368 },
+  { context = "Security Audit", integration_id = 15368 },
+  { context = "Semver Check", integration_id = 15368 },
+  { context = "Build Result", integration_id = 15368 },
+  { context = "CI Result", integration_id = 15368 },
+  { context = "Test Result", integration_id = 15368 },
+]
+commands = []
+step_names = []
+
+[acme.modules.merge]
+enabled = true
+required_approvals = 0
+require_extra_approval_for_unattributed_changes = true
+auto_merge = false
+
+[acme.modules.release_intent]
+enabled = true
+implementation = "changie"
+runs_on = "ubuntu-24.04"
+
+[acme.modules.release_intent.changie]
+version_files = ["Cargo.toml:package.version"]
+update_cargo_lock = true
+version_source = "mise"
+
+[acme.github.repository]
+allow_auto_merge = true
+has_wiki = false
+has_projects = false
+delete_branch_on_merge = true
+allow_merge_commit = false
+allow_squash_merge = true
+allow_rebase_merge = false
+
+[acme.github.ruleset]
+name = "Branch protections"
+target_ref = "~DEFAULT_BRANCH"
+required_linear_history = true
+dismiss_stale_reviews_on_push = false
+required_review_thread_resolution = false
+bypass_actors = [
+  { actor_type = "RepositoryRole", actor_id = 5, bypass_mode = "pull_request" },
+]
+
+[acme.risk]
+default = "human-merge"
+auto_merge = []
+human_merge = [".github/**", "factory/**"]
+never_agent = ["**/.env", "**/.env.*", "secrets/**", "credentials/**"]
+path_gate_enforced = false
+
+[acme.bootstrap]
+milestone = "M0"
+golden_source = "hand-built"
+live_loop_verified = false
+deferred = []

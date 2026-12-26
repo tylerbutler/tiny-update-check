@@ -1,0 +1,38 @@
+{
+  "format_version": 2,
+  "acme_version": "0.13.0",
+  "entries": [
+    {
+      "module": "factory",
+      "path": ".github/labels.yml",
+      "sha256": "a4165a488b68019f1506113414ea902818301aa5ebeab67667fb42bc22264f40"
+    },
+    {
+      "module": "ruleset",
+      "path": ".github/rulesets/main.json",
+      "sha256": "88cbda92534f2d0dec7c8933cacacbfdfcf844ac417266fbd709d2cb55869fa3"
+    },
+    {
+      "module": "release_intent",
+      "path": ".github/workflows/changelog-check.yml",
+      "sha256": "3b1cce906f6abd9c85807f81f825e6009bf0cac47e42fbd980b968a03ada602d"
+    },
+    {
+      "module": "release_intent",
+      "path": ".github/workflows/release-intent.yml",
+      "sha256": "9c3c9549f2a00bff11ec321f27db35a04f1b58aa5f1dd9747439fac5b3eb26a3"
+    }
+  ],
+  "settings": [
+    {
+      "owner": "release_intent",
+      "setting": "changie",
+      "path": "mise.toml",
+      "key": [
+        "tools",
+        "changie"
+      ],
+      "last_value": "1.27.0"
+    }
+  ]
+}
