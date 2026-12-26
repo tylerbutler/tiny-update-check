@@ -39,7 +39,7 @@ jobs:
             echo "metrics_only=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: tylerbutler/actions/setup-rust@74c553a56a41cc46a32fccd83c9a0e385c396a00 # ratchet:tylerbutler/actions/setup-rust@main
+      - uses: tylerbutler/actions/setup-rust@e00761127303f57a7d427f0a4a87b5a1618025ed # ratchet:tylerbutler/actions/setup-rust@main
         if: steps.changes.outputs.metrics_only != 'true'
         with:
           tools: "just,cargo-bloat"
@@ -51,7 +51,7 @@ jobs:
           just bloat
           git add -- metrics/
 
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # ratchet:actions/create-github-app-token@v3
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # ratchet:actions/create-github-app-token@v3
         id: app-token
         if: steps.changes.outputs.metrics_only != 'true'
         with:
