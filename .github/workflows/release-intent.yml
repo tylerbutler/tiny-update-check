@@ -82,7 +82,7 @@ jobs:
           [[ "$actual" == "$EXPECTED_VERSION" ]]
       - name: Create scoped release App token
         id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # ratchet:actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # ratchet:actions/create-github-app-token@v3
         with:
           app-id: ${{ secrets.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -91,7 +91,7 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
       - name: Prepare release pull request
-        uses: tylerbutler/actions/changie-release@b4980d28d8c7ad0044fc2d3fdff208cb5aa2a112 # ratchet:tylerbutler/actions/changie-release@main
+        uses: tylerbutler/actions/changie-release@e00761127303f57a7d427f0a4a87b5a1618025ed # ratchet:tylerbutler/actions/changie-release@main
         with:
           version: auto
           changie-version: ${{ steps.trusted-version.outputs.action-version }}

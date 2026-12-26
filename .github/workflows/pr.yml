@@ -21,8 +21,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-      - uses: tylerbutler/actions/setup-rust@74c553a56a41cc46a32fccd83c9a0e385c396a00 # ratchet:tylerbutler/actions/setup-rust@main
-      - uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # ratchet:jdx/mise-action@v5.2.7
+      - uses: tylerbutler/actions/setup-rust@e00761127303f57a7d427f0a4a87b5a1618025ed # ratchet:tylerbutler/actions/setup-rust@main
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # ratchet:jdx/mise-action@v5.6.2
         with:
           install_args: github:obi1kenobi/cargo-semver-checks
       - name: Get merge base
@@ -48,7 +48,7 @@ jobs:
           exit 0
       - name: Comment on PR with breaking changes
         if: steps.semver.outputs.has_breaking == 'true'
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # ratchet:marocchino/sticky-pull-request-comment@v2
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # ratchet:marocchino/sticky-pull-request-comment@v2
         with:
           header: semver-check
           message: |
@@ -63,7 +63,7 @@ jobs:
             If these changes are intentional, please ensure the version bump reflects the breaking change.
       - name: Remove semver comment if no breaking changes
         if: steps.semver.outputs.has_breaking == 'false'
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # ratchet:marocchino/sticky-pull-request-comment@v2
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # ratchet:marocchino/sticky-pull-request-comment@v2
         with:
           header: semver-check
           delete: true
