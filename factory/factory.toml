@@ -1,5 +1,5 @@
 [acme]
-schema_version = 0
+schema_version = 1
 repository = "tylerbutler/tiny-update-check"
 profile = "library"
 languages = ["rust"]
@@ -8,89 +8,30 @@ solo = true
 
 [acme.toolchain.acme]
 bootstrap = false
-target_version = "0.8.0"
-
-[acme.toolchain.gh_aw]
-version = "v1.4.8"
-
-[acme.budget]
-enforce_monthly = false
-enforce_ai_credits = true
-max_ai_credits_per_run = 5000
-reason = "Agent workflows remain disabled during initial modular adoption; monthly and daily budgets remain off."
-
-[acme.engines.intake]
-engine = "copilot"
-token_secret = "GH_PAT"
-
-[acme.engines.build_cloud]
-engine = "copilot"
-model = "gpt-6.1-sol"
-token_secret = "GH_PAT"
-
-[acme.engines.review]
-engine = "copilot"
-enabled = false
-model_policy = "different-from-builder"
-
-[acme.modules.intake]
-enabled = false
-gate = "issue-form"
-staged = true
-workflow_enabled = false
-roles = ["admin"]
-needs = ["labels", "issue-forms"]
-provides = ["triaged-issue"]
-
-[acme.modules.spec]
-enabled = false
-implementation = "human"
-gate = "owner-ready-for-agent"
-needs = ["triaged-issue"]
-provides = ["approved-spec"]
-
-[acme.modules.build_cloud]
-enabled = false
-gate = "owner-ready-for-agent"
-staged = true
-workflow_enabled = false
-assignment_enabled = false
-token_secret = "GH_PAT"
-token_configured = false
-token_verified = false
-max_repositories = 1
-max_pull_requests = 1
-target_minutes = 59
-needs = ["approved-spec", "ci"]
-provides = ["draft-pr"]
+version = "0.13.0"
 
 [acme.modules.ci]
 enabled = true
 management = "existing"
-gate = "required-status-check"
-required_checks = ["Changelog", "Clippy", "Code Coverage", "Documentation", "Security Audit", "Semver Check", "Build Result", "CI Result", "Test Result"]
+required_checks = [
+  { context = "Changelog", integration_id = 15368 },
+  { context = "Clippy", integration_id = 15368 },
+  { context = "Code Coverage", integration_id = 15368 },
+  { context = "Documentation", integration_id = 15368 },
+  { context = "Security Audit", integration_id = 15368 },
+  { context = "Semver Check", integration_id = 15368 },
+  { context = "Build Result", integration_id = 15368 },
+  { context = "CI Result", integration_id = 15368 },
+  { context = "Test Result", integration_id = 15368 },
+]
 commands = []
 step_names = []
-provides = ["ci"]
 
 [acme.modules.merge]
 enabled = true
-implementation = "human"
-gate = "required-ci-and-resolved-threads"
 required_approvals = 0
 require_extra_approval_for_unattributed_changes = true
 auto_merge = false
-needs = ["ci"]
-provides = ["merged-pr"]
-
-[acme.modules.review]
-enabled = false
-
-[acme.modules.holdout]
-enabled = false
-
-[acme.modules.build_local]
-enabled = false
 
 [acme.modules.release_intent]
 enabled = true
@@ -101,12 +42,6 @@ runs_on = "ubuntu-24.04"
 version_files = ["Cargo.toml:package.version"]
 update_cargo_lock = true
 version_source = "mise"
-
-[acme.modules.release]
-enabled = false
-
-[acme.modules.ops]
-enabled = false
 
 [acme.github.repository]
 allow_auto_merge = true
@@ -123,17 +58,6 @@ target_ref = "~DEFAULT_BRANCH"
 required_linear_history = true
 dismiss_stale_reviews_on_push = false
 required_review_thread_resolution = false
-required_status_checks = [
-  { context = "Changelog", integration_id = 15368 },
-  { context = "Clippy", integration_id = 15368 },
-  { context = "Code Coverage", integration_id = 15368 },
-  { context = "Documentation", integration_id = 15368 },
-  { context = "Security Audit", integration_id = 15368 },
-  { context = "Semver Check", integration_id = 15368 },
-  { context = "Build Result", integration_id = 15368 },
-  { context = "CI Result", integration_id = 15368 },
-  { context = "Test Result", integration_id = 15368 },
-]
 bypass_actors = [
   { actor_type = "RepositoryRole", actor_id = 5, bypass_mode = "pull_request" },
 ]

@@ -1,7 +1,12 @@
 {
-  "format_version": 1,
-  "acme_version": "0.8.0",
+  "format_version": 2,
+  "acme_version": "0.13.0",
   "entries": [
+    {
+      "module": "factory",
+      "path": ".github/labels.yml",
+      "sha256": "a4165a488b68019f1506113414ea902818301aa5ebeab67667fb42bc22264f40"
+    },
     {
       "module": "ruleset",
       "path": ".github/rulesets/main.json",
@@ -10,12 +15,24 @@
     {
       "module": "release_intent",
       "path": ".github/workflows/changelog-check.yml",
-      "sha256": "f437702bbf71568a0f9a7e3c3844044387e2dde98bbf2ee07cf7eeaafe08fd65"
+      "sha256": "3b1cce906f6abd9c85807f81f825e6009bf0cac47e42fbd980b968a03ada602d"
     },
     {
       "module": "release_intent",
       "path": ".github/workflows/release-intent.yml",
-      "sha256": "c74693a52f75cf246b864d30880c932eb667ffad9608b69ba37655e5e6a8b7e5"
+      "sha256": "9c3c9549f2a00bff11ec321f27db35a04f1b58aa5f1dd9747439fac5b3eb26a3"
+    }
+  ],
+  "settings": [
+    {
+      "owner": "release_intent",
+      "setting": "changie",
+      "path": "mise.toml",
+      "key": [
+        "tools",
+        "changie"
+      ],
+      "last_value": "1.27.0"
     }
   ]
 }
