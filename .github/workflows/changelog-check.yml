@@ -41,7 +41,7 @@ jobs:
           set -euo pipefail
           printf '%s\n' 'python 3.11.13' > "$RUNNER_TEMP/.tool-versions"
       - name: Provision isolated Python TOML parser
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # ratchet:jdx/mise-action@v5
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # ratchet:jdx/mise-action@v5
         env:
           MISE_CONFIG_FILE: ${{ runner.temp }}/.tool-versions
           MISE_GLOBAL_CONFIG_FILE: ${{ runner.temp }}/.tool-versions
@@ -76,7 +76,7 @@ jobs:
           printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
           printf 'action-version=%s\n' "$action_version" >> "$GITHUB_OUTPUT"
       - name: Set up trusted tools
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # ratchet:jdx/mise-action@v5
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # ratchet:jdx/mise-action@v5
       - name: Verify installed Changie pin
         shell: bash
         env:
@@ -93,7 +93,7 @@ jobs:
           persist-credentials: false
       - name: Check changelog entry
         id: changie-check
-        uses: tylerbutler/actions/changie-check@b4980d28d8c7ad0044fc2d3fdff208cb5aa2a112 # ratchet:tylerbutler/actions/changie-check@main
+        uses: tylerbutler/actions/changie-check@e00761127303f57a7d427f0a4a87b5a1618025ed # ratchet:tylerbutler/actions/changie-check@main
         with:
           changie-version: ${{ steps.trusted-version.outputs.action-version }}
           base-sha: ${{ github.event.pull_request.base.sha }}
