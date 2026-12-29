@@ -407,13 +407,25 @@ impl UpdateChecker {
 
     /// Build a ureq agent with the configured timeout.
     ///
-    /// ureq is used for the `rustls` feature because its rustls backend uses ring
-    /// rather than aws-lc-rs, avoiding the ~1.7 MB binary size increase that
-    /// minreq's https-rustls feature would add.
+    /// ureq is used for the `rustls` feature because it can use ring rather than
+    /// aws-lc-rs, avoiding the ~1.7 MB binary size increase that minreq's
+    /// https-rustls feature would add. The provider is set explicitly because
+    /// ureq has no default provider without aws-lc-rs.
     #[cfg(feature = "rustls")]
     fn build_ureq_agent(&self) -> ureq::Agent {
+        #[allow(
+            deprecated,
+            reason = "ring has no post-quantum key exchange, but aws-lc-rs doubles the binary size"
+        )]
+        let provider = std::sync::Arc::new(rustls::crypto::ring::default_provider());
         ureq::Agent::config_builder()
             .timeout_global(Some(self.timeout))
+            .tls_config(
+                ureq::tls::TlsConfig::builder()
+                    .provider(ureq::tls::TlsProvider::Rustls)
+                    .unversioned_rustls_crypto_provider(provider)
+                    .build(),
+            )
             .build()
             .into()
     }

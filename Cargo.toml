@@ -18,9 +18,11 @@ semver = "1.0.28"
 # native-tls feature only: minreq + system TLS produces the smallest binary (~540 KB).
 # minreq's https-rustls uses aws-lc-rs, which adds ~1.7 MB; ureq is used for rustls instead.
 minreq = { version = "3.0.0", default-features = false, optional = true }
-# rustls feature only: ureq's rustls uses ring rather than aws-lc-rs, keeping the binary small.
+# rustls feature only: ureq lets us select ring rather than aws-lc-rs, keeping the binary small.
 # minreq's https-rustls would add ~1.7 MB due to aws-lc-rs; ureq avoids this.
-ureq = { version = "3.6.1", default-features = false, optional = true }
+# Do not use ureq's `rustls` feature: since 3.6.0 it enables aws-lc-rs.
+ureq = { version = "3.6.1", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"], optional = true }
+rustls = { version = "0.23.49", default-features = false, features = ["ring"], optional = true }
 serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
 reqwest = { version = "0.13.6", optional = true, default-features = false, features = ["rustls"] }
 
@@ -29,7 +31,7 @@ default = ["native-tls", "do-not-track"]
 # Uses minreq + system TLS. Smallest binary (~540 KB). Mutually exclusive with `rustls`.
 native-tls = ["dep:minreq", "minreq/https-native-tls"]
 # Uses ureq + rustls/ring. Pure-Rust TLS, no system dependencies. Mutually exclusive with `native-tls`.
-rustls = ["dep:ureq", "ureq/rustls"]
+rustls = ["dep:ureq", "dep:rustls"]
 async = ["reqwest"]
 do-not-track = []
 response-body = []
