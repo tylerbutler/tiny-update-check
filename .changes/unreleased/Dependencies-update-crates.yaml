@@ -1,0 +1,7 @@
+kind: Dependencies
+body: |-
+    Update crate dependencies
+
+    Minimum versions are now `reqwest` 0.13.6, `serde_json` 1.0.157, and `ureq` 3.6.1.
+    The `rustls` feature now selects `ring` explicitly, because `ureq` 3.6 changed its default to `aws-lc-rs`.
+time: 2026-12-29T22:00:07.000000Z
