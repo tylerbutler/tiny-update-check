@@ -5,7 +5,7 @@ Thank you for your interest in contributing!
 ## Development Setup
 
 1. Clone the repository
-2. Install Rust 1.85+ via [rustup](https://rustup.rs/) (the project uses edition 2024)
+2. Install Rust 1.88+ via [rustup](https://rustup.rs/) (the project uses edition 2024)
 3. Install [just](https://github.com/casey/just) for task running
 4. Optionally install [mise](https://mise.jdx.dev/) to manage tool versions automatically
 5. Run `just ci` to verify your setup

@@ -54,7 +54,7 @@ Return types: `check()` returns `Option<UpdateInfo>`, `check_detailed()` returns
 
 ## Conventions
 
-- **Rust edition 2024**, MSRV 1.87, toolchain 1.89
+- **Rust edition 2024**, MSRV 1.88, toolchain 1.89
 - **Clippy**: `all`, `pedantic`, and `nursery` lint groups are set to `warn` in `Cargo.toml`. CI runs with `-D warnings`.
 - **`unsafe` is forbidden** via `#[forbid(unsafe_code)]` in `Cargo.toml`
 - **Conventional commits** required (e.g., `feat:`, `fix:`, `docs:`) — enforced by CI

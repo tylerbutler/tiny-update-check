@@ -387,12 +387,11 @@ impl UpdateChecker {
             .map(|d| d.join(format!("{}-update-check", self.crate_name)));
 
         // Check cache first
-        if self.cache_duration > Duration::ZERO {
-            if let Some(ref path) = path {
-                if let Some(cached) = read_cache(path, self.cache_duration) {
-                    return Ok((cached, None));
-                }
-            }
+        if self.cache_duration > Duration::ZERO
+            && let Some(ref path) = path
+            && let Some(cached) = read_cache(path, self.cache_duration)
+        {
+            return Ok((cached, None));
         }
 
         // Fetch from crates.io
