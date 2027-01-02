@@ -17,7 +17,7 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'release/next'
     runs-on: ubuntu-latest
     steps:
-      # Acme creates the PR without the label that auto-tag.yml requires.
+      # Acme's crates.io-only coordinator requires this release label.
       - name: Label the release PR
         if: ${{ !contains(github.event.pull_request.labels.*.name, 'release') }}
         env:
