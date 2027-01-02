@@ -1,7 +1,22 @@
 {
   "format_version": 2,
-  "acme_version": "0.13.0",
+  "acme_version": "0.18.0",
   "entries": [
+    {
+      "module": "release_intent",
+      "path": ".github/acme/link-changelog-prs.py",
+      "sha256": "b740f9483d54f0491af4143ba3236be828bdc30656396bf61f35506a881938a6"
+    },
+    {
+      "module": "github-release-execution",
+      "path": ".github/acme/release.py",
+      "sha256": "d06ab79f964baecf974d39e7326a7ebd9ba292e86aa1df254345238cbece3552"
+    },
+    {
+      "module": "ci",
+      "path": ".github/actions/setup-rust/action.yml",
+      "sha256": "d66fab8a629f6f59bb1133392d4abeaaa1d97ed1ad8e6398f76c1ee5e808d826"
+    },
     {
       "module": "factory",
       "path": ".github/labels.yml",
@@ -10,22 +25,32 @@
     {
       "module": "ruleset",
       "path": ".github/rulesets/main.json",
-      "sha256": "88cbda92534f2d0dec7c8933cacacbfdfcf844ac417266fbd709d2cb55869fa3"
+      "sha256": "edebcbf031219f0aa3af64442a5d723de4f92941c55740bcbb7e4a414b522983"
+    },
+    {
+      "module": "github-release-execution",
+      "path": ".github/workflows/acme-release.yml",
+      "sha256": "1896c1516ee4dfab999246f4c3e4c5ef4343d8278e20b7dd238154826c8cd83a"
     },
     {
       "module": "release_intent",
       "path": ".github/workflows/changelog-check.yml",
-      "sha256": "3b1cce906f6abd9c85807f81f825e6009bf0cac47e42fbd980b968a03ada602d"
+      "sha256": "10e6a7a8edd199ee14b4379f35f481781d78ae758bd08bbd3ca97c0c676fe847"
+    },
+    {
+      "module": "ci",
+      "path": ".github/workflows/ci.yml",
+      "sha256": "018c975568490a86cb4f3dc38a6a8840eba34cf158387a963fc881b04488ee7a"
     },
     {
       "module": "release_intent",
       "path": ".github/workflows/release-intent.yml",
-      "sha256": "9c3c9549f2a00bff11ec321f27db35a04f1b58aa5f1dd9747439fac5b3eb26a3"
+      "sha256": "dc7ddf6c0e86288a062445c435c6ce07f79c8b505f3ca6de64c7dc102a1afab8"
     }
   ],
   "settings": [
     {
-      "owner": "release_intent",
+      "owner": "toolchain",
       "setting": "changie",
       "path": "mise.toml",
       "key": [

@@ -5,7 +5,7 @@ Thank you for your interest in contributing!
 ## Development Setup
 
 1. Clone the repository
-2. Install Rust 1.85+ via [rustup](https://rustup.rs/) (the project uses edition 2024)
+2. Install the toolchain in `rust-toolchain.toml` via [rustup](https://rustup.rs/)
 3. Install [just](https://github.com/casey/just) for task running
 4. Optionally install [mise](https://mise.jdx.dev/) to manage tool versions automatically
 5. Run `just ci` to verify your setup
@@ -18,6 +18,57 @@ Thank you for your interest in contributing!
 > ```bash
 > cargo install cargo-nextest
 > ```
+
+## Repository Automation
+
+[Acme](https://github.com/tylerbutler/acme) v0.18.0 manages core CI, merge
+policy, Changie release preparation, and crates.io release coordination.
+`factory/factory.toml` is the source configuration. Use the project-local
+tool pin:
+
+```bash
+mise install github:tylerbutler/acme
+mise exec -- acme --version
+just factory-check
+```
+
+Do not edit files recorded in `factory/managed-files.json`. Change the factory
+configuration, render into a new directory for review, then sync:
+
+```bash
+mise exec -- acme render --output /tmp/tiny-update-check-acme-preview
+mise exec -- acme sync
+just factory-check
+```
+
+The preview directory must be new or empty. Review the generated files and
+ownership record together. Core CI reports the required `CI` check.
+Specialized workflows remain project-owned; their required checks are defined
+only in `.github/rulesets/project-checks.json`. Do not copy those checks into
+Acme's generated main ruleset.
+
+Changie creates the `release/next` PR. Release metrics add its `release` label
+and record binary sizes and bloat. After a human merges the release PR, Acme
+tags the approved merge commit and publishes the crate. The project-owned
+`release-announcement.yml` then creates the GitHub Release from the matching
+`.changes/vVERSION.md` notes. It uses Acme's post-publish hook and does not tag
+or publish the crate.
+
+If an announcement fails after publication, inspect the crate version, tag,
+and GitHub Release before retrying the failed post-publish job. Do not republish
+the crate or move the tag. An existing announcement is not overwritten.
+Built-in announcements are tracked in
+[tylerbutler/acme#561](https://github.com/tylerbutler/acme/issues/561).
+
+Local sync does not apply GitHub settings. Before merging an automation
+migration, the owner must arrange activation and replace the live required
+checks with the generated main ruleset and the project checks ruleset.
+Coordinate that change so obsolete check names cannot block the migration.
+Confirm the existing `RELEASE_APP_ID`, `RELEASE_APP_PRIVATE_KEY`, and
+`CARGO_REGISTRY_TOKEN` secrets without adding their values to the repository.
+Enabled release workflows can run after merge; obtain separate approval before
+activation or publication. Live target qualification is tracked in
+[tylerbutler/acme#530](https://github.com/tylerbutler/acme/issues/530).
 
 ## Making Changes
 

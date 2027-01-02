@@ -172,6 +172,10 @@ watch-lint:
 # Run all CI checks locally
 ci: fmt-check lint test audit build
 
+# Check Acme-managed files without changing them
+factory-check:
+    mise exec -- acme sync --check
+
 # PR checks (mimics CI workflow)
 pr: fmt-check lint test-coverage audit build
 

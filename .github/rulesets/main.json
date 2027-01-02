@@ -33,15 +33,7 @@
         "strict_required_status_checks_policy": false,
         "do_not_enforce_on_create": false,
         "required_status_checks": [
-          {"context": "Changelog", "integration_id": 15368},
-          {"context": "Clippy", "integration_id": 15368},
-          {"context": "Code Coverage", "integration_id": 15368},
-          {"context": "Documentation", "integration_id": 15368},
-          {"context": "Security Audit", "integration_id": 15368},
-          {"context": "Semver Check", "integration_id": 15368},
-          {"context": "Build Result", "integration_id": 15368},
-          {"context": "CI Result", "integration_id": 15368},
-          {"context": "Test Result", "integration_id": 15368}
+          {"context": "CI", "integration_id": 15368}
         ]
       }
     }

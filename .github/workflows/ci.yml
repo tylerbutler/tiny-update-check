@@ -1,103 +1,41 @@
 name: CI
+
 on:
   push:
     branches: [main]
   pull_request:
-  workflow_call:
+  merge_group:
+
+permissions:
+  contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  changes:
-    name: Detect changes
+  ci:
+    name: CI
     runs-on: ubuntu-latest
-    permissions:
-      pull-requests: read
-    outputs:
-      code: ${{ github.event_name == 'push' || steps.filter.outputs.code == 'true' }}
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7.0.1
-      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # ratchet:dorny/paths-filter@v4
-        id: filter
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
-          filters: |
-            code:
-              - 'src/**'
-              - 'tests/**'
-              - 'examples/**'
-              - 'benches/**'
-              - 'Cargo.toml'
-              - 'Cargo.lock'
-              - 'rustfmt.toml'
-
-  test:
-    name: Test
-    needs: [changes]
-    if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7.0.1
-      - uses: tylerbutler/actions/setup-rust@74c553a56a41cc46a32fccd83c9a0e385c396a00 # ratchet:tylerbutler/actions/setup-rust@main
-      - run: cargo test --all-features
-
-  lint:
-    name: Clippy
-    needs: [changes]
-    if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7.0.1
-      - uses: tylerbutler/actions/setup-rust@74c553a56a41cc46a32fccd83c9a0e385c396a00 # ratchet:tylerbutler/actions/setup-rust@main
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
         with:
-          components: clippy
-      - run: cargo clippy --all-targets --all-features -- -D warnings
-
-  format:
-    name: Format
-    needs: [changes]
-    if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7.0.1
-      - uses: tylerbutler/actions/setup-rust@74c553a56a41cc46a32fccd83c9a0e385c396a00 # ratchet:tylerbutler/actions/setup-rust@main
-        with:
-          components: rustfmt
-      - run: cargo fmt --all -- --check
-
-  docs:
-    name: Documentation
-    needs: [changes]
-    if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7.0.1
-      - uses: tylerbutler/actions/setup-rust@74c553a56a41cc46a32fccd83c9a0e385c396a00 # ratchet:tylerbutler/actions/setup-rust@main
-      - run: RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features
-
-  # Gate job for required status check — reports a single fixed-name check
-  # that passes when all CI jobs pass (or are skipped).
-  ci-result:
-    name: CI Result
-    if: always()
-    needs: [test, lint, format, docs]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check CI results
-        run: |
-          for job in test lint format docs; do
-            result="${{ needs.test.result }}"
-            case "$job" in
-              lint) result="${{ needs.lint.result }}" ;;
-              format) result="${{ needs.format.result }}" ;;
-              docs) result="${{ needs.docs.result }}" ;;
-            esac
-            if [[ "$result" == "failure" || "$result" == "cancelled" ]]; then
-              echo "$job failed or was cancelled"
-              exit 1
-            fi
-          done
+          toolchain: "1.89"
+          components: rustfmt,clippy,llvm-tools-preview
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --locked --all-targets --all-features -- -D warnings
+      - name: Tests
+        run: cargo test --locked --all-features
+      - name: Rustls tests
+        run: cargo test --locked --no-default-features --features rustls
+      - name: Documentation
+        run: RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps --all-features

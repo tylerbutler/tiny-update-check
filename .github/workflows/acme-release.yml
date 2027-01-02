@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  verify:
+    name: Verify approved Rust release
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    outputs:
+      commit_sha: ${{ steps.approval.outputs.commit_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - id: approval
+        if: github.event.pull_request.merged == true && contains(github.event.pull_request.labels.*.name, 'release')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/acme/release.py --check
+
+  publish:
+    name: Publish Rust release
+    needs: [verify]
+    if: needs.verify.outputs.commit_sha != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      commit_sha: ${{ steps.release.outputs.commit_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
+        with:
+          ref: ${{ needs.verify.outputs.commit_sha }}
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # ratchet:dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # ratchet:Swatinem/rust-cache@v2
+      - id: release
+        name: Execute coordinated Rust release
+        env:
+          ACME_REPOSITORY: tylerbutler/tiny-update-check
+          ACME_COMMIT_SHA: ${{ needs.verify.outputs.commit_sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: python3 .github/acme/release.py
+
+  post-publish:
+    name: Post-publish
+    needs: [publish]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release-announcement.yml
+    with:
+      tag: ${{ needs.publish.outputs.tag }}
+      commit_sha: ${{ needs.publish.outputs.commit_sha }}

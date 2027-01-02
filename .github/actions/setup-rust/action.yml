@@ -1,0 +1,30 @@
+name: Setup Rust
+description: Standardized Rust toolchain setup with caching
+
+inputs:
+  toolchain:
+    description: Rust toolchain to install
+    default: stable
+  components:
+    description: Additional components (comma-separated)
+    default: ''
+  targets:
+    description: Compilation targets (comma-separated)
+    default: ''
+  cache:
+    description: Enable cargo caching
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # ratchet:dtolnay/rust-toolchain@stable
+      with:
+        toolchain: ${{ inputs.toolchain }}
+        components: ${{ inputs.components }}
+        targets: ${{ inputs.targets }}
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # ratchet:Swatinem/rust-cache@v2
+      if: inputs.cache == 'true'
+      with:
+        shared-key: "rust-${{ runner.os }}-${{ inputs.toolchain }}"
+        cache-on-failure: true

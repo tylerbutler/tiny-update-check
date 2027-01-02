@@ -38,3 +38,7 @@ newlines:
     afterVersion: 1
     beforeKind: 1
     endOfVersion: 1
+replacements:
+    - path: Cargo.toml
+      find: '^version = ".*"$'
+      replace: 'version = "{{.VersionNoPrefix}}"'
